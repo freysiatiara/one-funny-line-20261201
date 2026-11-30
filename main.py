@@ -31,6 +31,8 @@ def resolve_output_path():
 
 
 def main():
+    if not 1 <= len(LINE) <= 200:
+        raise ValueError("LINE must be 1-200 characters, got %d" % len(LINE))
     path = resolve_output_path()
     parent = os.path.dirname(path)
     if parent:
